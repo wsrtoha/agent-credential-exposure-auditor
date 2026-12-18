@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "as_of": 100,
+  "max_age": 10,
+  "agents": [
+    "agent-001",
+    "agent-002"
+  ],
+  "credentials": [
+    "cred-001",
+    "cred-002"
+  ],
+  "grants": [
+    {
+      "id": "grant-001",
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "not_before": 10,
+      "expires_at": 100,
+      "revoked_at": null
+    },
+    {
+      "id": "grant-002",
+      "agent": "agent-002",
+      "credential": "cred-002",
+      "not_before": 20,
+      "expires_at": 80,
+      "revoked_at": null
+    }
+  ]
+}

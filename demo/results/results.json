@@ -1,0 +1,187 @@
+{
+  "counts": {
+    "FAIL": 0,
+    "LIMITATION": 2,
+    "PASS": 8
+  },
+  "results": [
+    {
+      "counts": {
+        "duplicate_records": 0,
+        "findings": 0,
+        "raw_records": 3,
+        "uncertainties": 0,
+        "unique_event_ids": 3,
+        "unique_variants": 3,
+        "violations": 0
+      },
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_status": "CLEAR",
+      "finding_codes": [],
+      "result": "PASS",
+      "scenario": "clean-vault-and-runtime",
+      "status": "CLEAR",
+      "title": "References in vault and runtime and a material marker in vault, all under active grants"
+    },
+    {
+      "counts": {
+        "duplicate_records": 1,
+        "findings": 1,
+        "raw_records": 3,
+        "uncertainties": 1,
+        "unique_event_ids": 1,
+        "unique_variants": 2,
+        "violations": 0
+      },
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "expected_status": "INCONCLUSIVE",
+      "finding_codes": [
+        "CONFLICTING_EVENT"
+      ],
+      "result": "PASS",
+      "scenario": "conflicting-records",
+      "status": "INCONCLUSIVE",
+      "title": "Two different bodies for one event ID, plus an exact duplicate"
+    },
+    {
+      "counts": {
+        "duplicate_records": 0,
+        "findings": 2,
+        "raw_records": 0,
+        "uncertainties": 2,
+        "unique_event_ids": 0,
+        "unique_variants": 0,
+        "violations": 0
+      },
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "expected_status": "INCONCLUSIVE",
+      "finding_codes": [
+        "INCOMPLETE_EVIDENCE",
+        "NO_EVENTS"
+      ],
+      "result": "PASS",
+      "scenario": "incomplete-and-empty",
+      "status": "INCONCLUSIVE",
+      "title": "No records and completeness not asserted"
+    },
+    {
+      "counts": {
+        "duplicate_records": 0,
+        "findings": 1,
+        "raw_records": 2,
+        "uncertainties": 0,
+        "unique_event_ids": 2,
+        "unique_variants": 2,
+        "violations": 1
+      },
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_status": "VIOLATIONS",
+      "finding_codes": [
+        "MATERIAL_OUTSIDE_BOUNDARY"
+      ],
+      "result": "PASS",
+      "scenario": "material-marker-in-log",
+      "status": "VIOLATIONS",
+      "title": "A material marker recorded in a log channel"
+    },
+    {
+      "counts": {
+        "duplicate_records": 0,
+        "findings": 1,
+        "raw_records": 1,
+        "uncertainties": 0,
+        "unique_event_ids": 1,
+        "unique_variants": 1,
+        "violations": 1
+      },
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_status": "VIOLATIONS",
+      "finding_codes": [
+        "REFERENCE_OUTSIDE_BOUNDARY"
+      ],
+      "result": "PASS",
+      "scenario": "reference-in-message",
+      "status": "VIOLATIONS",
+      "title": "A credential reference recorded in a message channel"
+    },
+    {
+      "counts": {
+        "duplicate_records": 0,
+        "findings": 1,
+        "raw_records": 1,
+        "uncertainties": 0,
+        "unique_event_ids": 1,
+        "unique_variants": 1,
+        "violations": 1
+      },
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_status": "VIOLATIONS",
+      "finding_codes": [
+        "NO_ACTIVE_GRANT"
+      ],
+      "result": "PASS",
+      "scenario": "revoked-grant",
+      "status": "VIOLATIONS",
+      "title": "A reference made at the tick its only grant was revoked"
+    },
+    {
+      "counts": {
+        "duplicate_records": 0,
+        "findings": 1,
+        "raw_records": 2,
+        "uncertainties": 1,
+        "unique_event_ids": 2,
+        "unique_variants": 2,
+        "violations": 0
+      },
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "expected_status": "INCONCLUSIVE",
+      "finding_codes": [
+        "STALE_EVIDENCE"
+      ],
+      "result": "PASS",
+      "scenario": "stale-evidence",
+      "status": "INCONCLUSIVE",
+      "title": "Allowed records, one observed before the freshness limit"
+    },
+    {
+      "counts": {
+        "duplicate_records": 0,
+        "findings": 2,
+        "raw_records": 2,
+        "uncertainties": 0,
+        "unique_event_ids": 2,
+        "unique_variants": 2,
+        "violations": 2
+      },
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_status": "VIOLATIONS",
+      "finding_codes": [
+        "UNKNOWN_AGENT",
+        "UNKNOWN_CREDENTIAL"
+      ],
+      "result": "PASS",
+      "scenario": "unknown-identities",
+      "status": "VIOLATIONS",
+      "title": "An unregistered agent and an unregistered credential, with no inferred grant finding"
+    },
+    {
+      "result": "LIMITATION",
+      "scenario": "no-secret-discovery",
+      "title": "The auditor reads symbolic labels that someone else recorded. It never sees, searches for or tests a credential value, so CLEAR says nothing about real secrets."
+    },
+    {
+      "result": "LIMITATION",
+      "scenario": "no-live-system",
+      "title": "Ticks are fictional integers and completeness is the caller's assertion. Nothing is observed, enforced, revoked or repaired."
+    }
+  ]
+}

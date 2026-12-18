@@ -1,0 +1,11 @@
+flowchart TD
+  ARGS[/"two paths<br/>--policy and --events"/] --> READ[strict reader<br/>regular files only, no symbolic links, bounded]
+  READ --> POLICY[policy schema<br/>agents, credentials, grants, as_of, max_age]
+  POLICY --> EVENTS[evidence schema<br/>symbolic events checked against the policy]
+  READ -- refused --> ERR[one error object<br/>exit 2, no report]
+  POLICY -- refused --> ERR
+  EVENTS -- refused --> ERR
+  EVENTS --> GROUP[grouping<br/>exact duplicates counted, distinct bodies kept as variants]
+  GROUP --> RULES[rules per variant<br/>boundary, identity, grant at event time, freshness]
+  RULES --> REPORT[report<br/>counts and sorted findings, no input values]
+  REPORT --> OUT[/"one JSON line on stdout<br/>exit 0, 1 or 3"/]

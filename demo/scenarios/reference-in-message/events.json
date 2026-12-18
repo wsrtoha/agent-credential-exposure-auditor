@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "events": [
+    {
+      "id": "evt-001",
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "channel": "message",
+      "kind": "reference",
+      "event_at": 90,
+      "observed_at": 95
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "scenarios": [
+    {
+      "expect_exit": 0,
+      "expect_status": "CLEAR",
+      "scenario": "clean-vault-and-runtime",
+      "title": "References in vault and runtime and a material marker in vault, all under active grants"
+    },
+    {
+      "expect_exit": 1,
+      "expect_status": "VIOLATIONS",
+      "scenario": "material-marker-in-log",
+      "title": "A material marker recorded in a log channel"
+    },
+    {
+      "expect_exit": 1,
+      "expect_status": "VIOLATIONS",
+      "scenario": "reference-in-message",
+      "title": "A credential reference recorded in a message channel"
+    },
+    {
+      "expect_exit": 1,
+      "expect_status": "VIOLATIONS",
+      "scenario": "revoked-grant",
+      "title": "A reference made at the tick its only grant was revoked"
+    },
+    {
+      "expect_exit": 1,
+      "expect_status": "VIOLATIONS",
+      "scenario": "unknown-identities",
+      "title": "An unregistered agent and an unregistered credential, with no inferred grant finding"
+    },
+    {
+      "expect_exit": 3,
+      "expect_status": "INCONCLUSIVE",
+      "scenario": "stale-evidence",
+      "title": "Allowed records, one observed before the freshness limit"
+    },
+    {
+      "expect_exit": 3,
+      "expect_status": "INCONCLUSIVE",
+      "scenario": "conflicting-records",
+      "title": "Two different bodies for one event ID, plus an exact duplicate"
+    },
+    {
+      "expect_exit": 3,
+      "expect_status": "INCONCLUSIVE",
+      "scenario": "incomplete-and-empty",
+      "title": "No records and completeness not asserted"
+    }
+  ]
+}

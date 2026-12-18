@@ -1,0 +1,4119 @@
+{
+ "note": "Preimplementation acceptance inputs and explicit expected reports. Not executed against an implementation. For raw overrides use exact UTF-8 bytes, not JSON re-encoding. For valid cases compare entire canonical stdout and exit/stderr. Permutation cases: reverse all arrays and exhaust permutations of event arrays up to four records, deduplicating identical permutations; reorder object keys and whitespace. Public cases may omit internal header metadata but not inputs or expectations. Two boundary rows use repeat_event_count: materialize the evidence.events array by repeating its sole event exactly that many times; this is fixture encoding only and never a runtime input field.",
+ "provenance": "Prepared before implementation by a second AI provider. Published here without its internal header metadata; every input and expectation is unchanged.",
+ "refusal_cases": [
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F001",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": true
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Boolean schema version"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F002",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100.0,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Floating point tick"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F003",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": -1,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Negative max age"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F004",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 1000001,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Tick beyond bound"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F005",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-009",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Unregistered grant agent"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F006",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     },
+     {
+      "agent": "agent-001",
+      "credential": "cred-002",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Duplicate grant id"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F007",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-001"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Duplicate agent id"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "cred-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F008",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Wrong typed namespace"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001\n",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F009",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Trailing newline in symbolic ID"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_LIMIT",
+   "expected_exit": 2,
+   "id": "F010",
+   "policy": {
+    "agents": [],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Empty policy agents"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F011",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 10,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Grant interval empty"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F012",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": 9
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Revocation before start"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 96,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F013",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Event later than observation"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 101
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F014",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Observation beyond as-of"
+  },
+  {
+   "evidence": {
+    "complete": 1,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F015",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Completeness integer not boolean"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95,
+      "unexpected": "fictional text"
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F016",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Extra field rejected without echo"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F017",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Missing kind"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "other",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F018",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Unrecognized channel"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "other",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F019",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Unrecognized kind"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_LIMIT",
+   "expected_exit": 2,
+   "id": "F020",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "repeat_event_count": 257,
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Event count beyond bound"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_JSON",
+   "expected_exit": 2,
+   "id": "F021",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "raw_events_utf8": "{\"schema_version\":1,\"complete\":true,\"events\":[{\"id\":\"evt-001\",\"id\":\"evt-002\"}]}",
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Duplicate nested key"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_JSON",
+   "expected_exit": 2,
+   "id": "F022",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "raw_policy_utf8": "{\"schema_version\":1,\"as_of\":NaN}",
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Nonfinite JSON"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_JSON",
+   "expected_exit": 2,
+   "id": "F023",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "raw_policy_utf8": "{} {}",
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Trailing JSON document"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_ENCODING",
+   "expected_exit": 2,
+   "id": "F024",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "raw_policy_utf8": "\ufeff{}",
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "UTF-8 BOM"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_LIMIT",
+   "expected_exit": 2,
+   "id": "F025",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "raw_policy_utf8": "{\"x\":[[[[[[[[[0]]]]]]]]]}",
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Nesting beyond bound"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F026",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "raw_events_utf8": "{\"schema_version\":1,\"complete\":true,\"events\":[{\"id\":\"\\ud800\"}]}",
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Unpaired surrogate"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "other": false,
+    "schema_version": 1
+   },
+   "expected_error": "INPUT_SCHEMA",
+   "expected_exit": 2,
+   "id": "F027",
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04"
+   ],
+   "title": "Unknown top-level key"
+  }
+ ],
+ "schema_version": 1,
+ "valid_cases": [
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A001",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R08"
+   ],
+   "title": "Authorized runtime reference"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "vault",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "material_marker",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A002",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06"
+   ],
+   "title": "Vault material marker authorized"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "vault",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A003",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05"
+   ],
+   "title": "Vault reference authorized"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "material_marker",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "MATERIAL_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A004",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06"
+   ],
+   "title": "Material marker in runtime"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "log",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "material_marker",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "MATERIAL_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A005",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06"
+   ],
+   "title": "Material marker in log"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "message",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "material_marker",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "MATERIAL_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A006",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06"
+   ],
+   "title": "Material marker in message"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "artifact",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "material_marker",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "MATERIAL_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A007",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06"
+   ],
+   "title": "Material marker in artifact"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "log",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "REFERENCE_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A008",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05"
+   ],
+   "title": "Reference in log"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "message",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "REFERENCE_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A009",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05"
+   ],
+   "title": "Reference in message"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "artifact",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "REFERENCE_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A010",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05"
+   ],
+   "title": "Reference in artifact"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-002",
+      "channel": "runtime",
+      "credential": "cred-002",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A011",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R06"
+   ],
+   "title": "Registered pair without a grant"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 10,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A012",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R06"
+   ],
+   "title": "Grant start equality"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 9,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A013",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R06"
+   ],
+   "title": "One tick before grant start"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 100,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 100
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A014",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R06"
+   ],
+   "title": "Grant expiry equality"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 99,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 100
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A015",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R06"
+   ],
+   "title": "One tick before expiry"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 50,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A016",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": 50
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R06"
+   ],
+   "title": "Revocation equality"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 49,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A017",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": 50
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R06"
+   ],
+   "title": "Before revocation but observed later"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 50,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A018",
+   "permute_arrays": true,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": 50
+     },
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 60,
+      "id": "grant-002",
+      "not_before": 40,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R06",
+    "R09"
+   ],
+   "title": "Second active grant overrides inactive grant existence"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-002",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A019",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R06"
+   ],
+   "title": "Different pair grant does not authorize"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-009",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "UNKNOWN_AGENT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A020",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R04",
+    "R06"
+   ],
+   "title": "Unknown agent no inferred missing grant"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-009",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "UNKNOWN_CREDENTIAL",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A021",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R04",
+    "R06"
+   ],
+   "title": "Unknown credential no inferred missing grant"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-009",
+      "channel": "message",
+      "credential": "cred-009",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "material_marker",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 3,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 3
+    },
+    "findings": [
+     {
+      "code": "MATERIAL_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "UNKNOWN_AGENT",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "UNKNOWN_CREDENTIAL",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A022",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06",
+    "R09"
+   ],
+   "title": "Both unknown plus forbidden marker"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 80,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 90
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A023",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R04",
+    "R07"
+   ],
+   "title": "Freshness equality"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 80,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 89
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 3,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 1,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [
+     {
+      "code": "STALE_EVIDENCE",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "INCONCLUSIVE"
+   },
+   "id": "A024",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R04",
+    "R07",
+    "R08"
+   ],
+   "title": "One tick beyond freshness"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 100
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A025",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 0,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R04",
+    "R07"
+   ],
+   "title": "Zero max age current observation"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 99
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 3,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 1,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [
+     {
+      "code": "STALE_EVIDENCE",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "INCONCLUSIVE"
+   },
+   "id": "A026",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 0,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R04",
+    "R07"
+   ],
+   "title": "Zero max age prior observation"
+  },
+  {
+   "evidence": {
+    "complete": false,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 3,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 1,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [
+     {
+      "code": "INCOMPLETE_EVIDENCE",
+      "event_id": null
+     }
+    ],
+    "schema_version": 1,
+    "status": "INCONCLUSIVE"
+   },
+   "id": "A027",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R07",
+    "R08"
+   ],
+   "title": "Incomplete but otherwise allowed"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [],
+    "schema_version": 1
+   },
+   "expected_exit": 3,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 0,
+     "uncertainties": 1,
+     "unique_event_ids": 0,
+     "unique_variants": 0,
+     "violations": 0
+    },
+    "findings": [
+     {
+      "code": "NO_EVENTS",
+      "event_id": null
+     }
+    ],
+    "schema_version": 1,
+    "status": "INCONCLUSIVE"
+   },
+   "id": "A028",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R07",
+    "R08"
+   ],
+   "title": "Empty complete evidence"
+  },
+  {
+   "evidence": {
+    "complete": false,
+    "events": [],
+    "schema_version": 1
+   },
+   "expected_exit": 3,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 2,
+     "raw_records": 0,
+     "uncertainties": 2,
+     "unique_event_ids": 0,
+     "unique_variants": 0,
+     "violations": 0
+    },
+    "findings": [
+     {
+      "code": "INCOMPLETE_EVIDENCE",
+      "event_id": null
+     },
+     {
+      "code": "NO_EVENTS",
+      "event_id": null
+     }
+    ],
+    "schema_version": 1,
+    "status": "INCONCLUSIVE"
+   },
+   "id": "A029",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R07",
+    "R08"
+   ],
+   "title": "Empty incomplete evidence"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 1,
+     "findings": 0,
+     "raw_records": 2,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A030",
+   "permute_arrays": true,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R07",
+    "R08",
+    "R09"
+   ],
+   "title": "Exact duplicates not a conflict"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-001",
+      "channel": "vault",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 3,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 2,
+     "uncertainties": 1,
+     "unique_event_ids": 1,
+     "unique_variants": 2,
+     "violations": 0
+    },
+    "findings": [
+     {
+      "code": "CONFLICTING_EVENT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "INCONCLUSIVE"
+   },
+   "id": "A031",
+   "permute_arrays": true,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R07",
+    "R08",
+    "R09"
+   ],
+   "title": "Conflicting otherwise allowed variants"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-001",
+      "channel": "log",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-001",
+      "channel": "log",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 1,
+     "findings": 2,
+     "raw_records": 3,
+     "uncertainties": 1,
+     "unique_event_ids": 1,
+     "unique_variants": 2,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "CONFLICTING_EVENT",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "REFERENCE_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A032",
+   "permute_arrays": true,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R07",
+    "R08",
+    "R09"
+   ],
+   "title": "Conflict plus duplicate plus violation"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-002",
+      "channel": "artifact",
+      "credential": "cred-001",
+      "event_at": 80,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 89
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 3,
+     "raw_records": 1,
+     "uncertainties": 1,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 2
+    },
+    "findings": [
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "REFERENCE_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "STALE_EVIDENCE",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A033",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09"
+   ],
+   "title": "Stale plus unauthorized plus forbidden reference"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-002",
+      "channel": "message",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "material_marker",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-009",
+      "channel": "log",
+      "credential": "cred-009",
+      "event_at": 80,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 89
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 7,
+     "raw_records": 2,
+     "uncertainties": 2,
+     "unique_event_ids": 1,
+     "unique_variants": 2,
+     "violations": 5
+    },
+    "findings": [
+     {
+      "code": "CONFLICTING_EVENT",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "MATERIAL_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "REFERENCE_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "STALE_EVIDENCE",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "UNKNOWN_AGENT",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "UNKNOWN_CREDENTIAL",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A034",
+   "permute_arrays": true,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09"
+   ],
+   "title": "Conflicting variants carry independently provable findings"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "log",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-001",
+      "channel": "message",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-001",
+      "channel": "log",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 1,
+     "findings": 2,
+     "raw_records": 3,
+     "uncertainties": 1,
+     "unique_event_ids": 1,
+     "unique_variants": 2,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "CONFLICTING_EVENT",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "REFERENCE_OUTSIDE_BOUNDARY",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A035",
+   "permute_arrays": true,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R07",
+    "R08",
+    "R09"
+   ],
+   "title": "Repeated violation union across variants"
+  },
+  {
+   "evidence": {
+    "complete": false,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "message",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-003",
+      "kind": "reference",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-002",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-002",
+      "kind": "reference",
+      "observed_at": 95
+     },
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 80,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 89
+     },
+     {
+      "agent": "agent-001",
+      "channel": "message",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-003",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 1,
+     "findings": 4,
+     "raw_records": 4,
+     "uncertainties": 2,
+     "unique_event_ids": 3,
+     "unique_variants": 3,
+     "violations": 2
+    },
+    "findings": [
+     {
+      "code": "INCOMPLETE_EVIDENCE",
+      "event_id": null
+     },
+     {
+      "code": "STALE_EVIDENCE",
+      "event_id": "evt-001"
+     },
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-002"
+     },
+     {
+      "code": "REFERENCE_OUTSIDE_BOUNDARY",
+      "event_id": "evt-003"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A036",
+   "permute_arrays": true,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09"
+   ],
+   "title": "Multiple IDs global and local order"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 255,
+     "findings": 0,
+     "raw_records": 256,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A037",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 100,
+      "id": "grant-001",
+      "not_before": 10,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "repeat_event_count": 256,
+   "requirements": [
+    "R02",
+    "R07",
+    "R09"
+   ],
+   "title": "Bounded event count equality"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 90,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 95
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A038",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 100,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [],
+    "max_age": 10,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R03",
+    "R06"
+   ],
+   "title": "No grants policy accepted"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 0,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 0
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 0,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 0,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 0
+    },
+    "findings": [],
+    "schema_version": 1,
+    "status": "CLEAR"
+   },
+   "id": "A039",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 0,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 1,
+      "id": "grant-001",
+      "not_before": 0,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 0,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04",
+    "R06"
+   ],
+   "title": "As-of zero with fresh event"
+  },
+  {
+   "evidence": {
+    "complete": true,
+    "events": [
+     {
+      "agent": "agent-001",
+      "channel": "runtime",
+      "credential": "cred-001",
+      "event_at": 1000000,
+      "id": "evt-001",
+      "kind": "reference",
+      "observed_at": 1000000
+     }
+    ],
+    "schema_version": 1
+   },
+   "expected_exit": 1,
+   "expected_report": {
+    "counts": {
+     "duplicate_records": 0,
+     "findings": 1,
+     "raw_records": 1,
+     "uncertainties": 0,
+     "unique_event_ids": 1,
+     "unique_variants": 1,
+     "violations": 1
+    },
+    "findings": [
+     {
+      "code": "NO_ACTIVE_GRANT",
+      "event_id": "evt-001"
+     }
+    ],
+    "schema_version": 1,
+    "status": "VIOLATIONS"
+   },
+   "id": "A040",
+   "permute_arrays": false,
+   "policy": {
+    "agents": [
+     "agent-001",
+     "agent-002"
+    ],
+    "as_of": 1000000,
+    "credentials": [
+     "cred-001",
+     "cred-002"
+    ],
+    "grants": [
+     {
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "expires_at": 1000000,
+      "id": "grant-001",
+      "not_before": 0,
+      "revoked_at": null
+     }
+    ],
+    "max_age": 1000000,
+    "schema_version": 1
+   },
+   "requirements": [
+    "R02",
+    "R03",
+    "R04",
+    "R06"
+   ],
+   "title": "Maximum tick with expired grant"
+  }
+ ]
+}

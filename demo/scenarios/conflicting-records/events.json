@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "events": [
+    {
+      "id": "evt-001",
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "channel": "runtime",
+      "kind": "reference",
+      "event_at": 90,
+      "observed_at": 95
+    },
+    {
+      "id": "evt-001",
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "channel": "vault",
+      "kind": "reference",
+      "event_at": 90,
+      "observed_at": 95
+    },
+    {
+      "id": "evt-001",
+      "agent": "agent-001",
+      "credential": "cred-001",
+      "channel": "runtime",
+      "kind": "reference",
+      "event_at": 90,
+      "observed_at": 95
+    }
+  ]
+}
